@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QRcodesoft – Free QR Code Generator for Websites, Phone Numbers, Wi-Fi and Crypto</title>
+<meta name="description" content="Generate QR codes online for a website, a phone number, a Wi-Fi network or a crypto wallet. Free, private and works offline.">
+<meta name="theme-color" content="#3B3BF5">
+<link rel="canonical" href="https://qrcodesoft.xyz/">
+<link rel="manifest" href="manifest.webmanifest">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4241443076046480"
+     crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C18NWYGL4F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-C18NWYGL4F');
+</script>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  --ink:#12141F;--muted:#5B6075;--paper:#F5F6FA;--surface:#fff;--field:#F1F2F8;--line:#E1E4EE;
+  --blue:#3B3BF5;--blue-d:#2B2BD6;--blue-soft:#E9E9FF;--mint:#17B26A;--danger:#C2261B;
+  --r-lg:32px;--r-md:22px;--r-sm:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.45}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 28px}
+
+header{height:88px;display:flex;align-items:center}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:24px;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.logo i{width:34px;height:34px;border-radius:11px;background:var(--blue);display:grid;place-items:center}
+.logo svg{width:20px;height:20px}
+.btn-outline{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 20px;font:inherit;font-size:15px;font-weight:500;color:var(--ink);cursor:pointer;transition:border-color .15s}
+.btn-outline:hover{border-color:var(--ink)}
+#install{display:none}
+
+.hero{padding:40px 0 36px}
+h1{font-size:clamp(38px,6.2vw,76px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:0 0 20px;max-width:14ch}
+.sub{color:var(--muted);font-size:clamp(17px,2vw,20px);margin:0;max-width:44ch}
+
+.tool{background:var(--surface);border-radius:var(--r-lg);padding:12px;display:grid;grid-template-columns:1fr minmax(340px,430px);gap:12px;box-shadow:0 1px 2px rgba(18,20,31,.04),0 24px 60px -28px rgba(43,43,214,.25)}
+.left{padding:28px 28px 32px}
+
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--field);border-radius:999px;padding:5px;margin-bottom:32px}
+.tab{display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;border-radius:999px;padding:12px 10px;font:inherit;font-size:16px;font-weight:500;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+.tab svg{width:18px;height:18px;flex:none}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{background:var(--surface);color:var(--blue);font-weight:600;box-shadow:0 1px 2px rgba(18,20,31,.12)}
+
+form{display:flex;flex-direction:column;gap:22px;max-width:520px}
+.panel{display:none}
+.panel.on{display:flex;flex-direction:column;gap:20px}
+label{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600}
+input[type=text],input[type=url],input[type=tel],input[type=password],select{font:inherit;font-weight:400;font-size:18px;padding:16px 18px;border:2px solid transparent;border-radius:var(--r-sm);background:var(--field);color:var(--ink);width:100%;transition:border-color .15s,background .15s}
+input::placeholder{color:#9A9FB4}
+input:hover,select:hover{background:#ECEEF6}
+input:focus,select:focus{outline:none;border-color:var(--blue);background:var(--surface)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%235B6075' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:44px}
+.hint{color:var(--muted);font-size:14px;font-weight:400}
+.check{flex-direction:row;align-items:center;gap:12px;font-weight:400;font-size:16px;cursor:pointer}
+.check input{appearance:none;width:22px;height:22px;border-radius:7px;background:var(--field);border:2px solid var(--line);display:grid;place-items:center;margin:0;cursor:pointer;transition:.15s}
+.check input:checked{background:var(--blue);border-color:var(--blue)}
+.check input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.err{color:var(--danger);font-size:15px;font-weight:500;min-height:22px}
+
+.note{margin:0;padding:14px 16px;background:#FFF6DC;border-radius:var(--r-sm);color:#6B4E00;font-size:15px;line-height:1.4}
+.colors{display:flex;gap:28px;flex-wrap:wrap}
+.swatch{flex-direction:row;align-items:center;gap:12px;font-weight:500;font-size:15px;color:var(--muted)}
+.swatch input{appearance:none;-webkit-appearance:none;width:40px;height:40px;border:2px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}
+.swatch input::-webkit-color-swatch-wrapper{padding:0}
+.swatch input::-webkit-color-swatch{border:0;border-radius:50%}
+.swatch input::-moz-color-swatch{border:0;border-radius:50%}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:17px 34px;font:inherit;font-size:18px;font-weight:600;cursor:pointer;transition:background .15s,transform .1s}
+.btn:hover{background:var(--blue-d)}
+.btn:active{transform:scale(.98)}
+.btn[type=submit]{width:100%}
+
+.right{position:relative;border-radius:var(--r-md);background:var(--blue);color:#fff;padding:36px 32px 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;overflow:hidden;isolation:isolate}
+.right::before,.right::after,.right i{content:"";position:absolute;width:92px;height:92px;border:12px solid rgba(255,255,255,.1);border-radius:22px;z-index:-1}
+.right::before{top:-34px;left:-34px}
+.right::after{top:-34px;right:-34px}
+.right i{bottom:-34px;left:-34px}
+.qrbox{position:relative;width:100%;max-width:330px;aspect-ratio:1;background:#fff;border-radius:22px;padding:18px;box-shadow:0 18px 40px -16px rgba(10,10,90,.6)}
+.qrbox canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.qrbox canvas.pop{animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+.qrbox.ghost canvas{opacity:.1;filter:grayscale(1)}
+.empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:32px;color:var(--ink);font-weight:600;font-size:18px;line-height:1.3}
+.qrbox.ghost .empty{display:flex}
+@keyframes pop{from{transform:scale(.92);opacity:.4}to{transform:none;opacity:1}}
+.caption{font-size:15px;color:rgba(255,255,255,.85);text-align:center;max-width:330px;overflow-wrap:anywhere;min-height:22px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+.actions .btn{flex:1 1 140px;padding:15px 20px;font-size:16px;background:#fff;color:var(--blue)}
+.actions .btn:hover{background:var(--blue-soft)}
+.actions .btn.sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.actions .btn.sec:hover{background:rgba(255,255,255,.12)}
+.actions .btn:disabled{opacity:.45;cursor:not-allowed;background:#fff;color:var(--blue)}
+.actions .btn.sec:disabled{background:transparent;color:#fff}
+
+.facts{display:flex;gap:12px 36px;flex-wrap:wrap;padding:32px 6px 48px;color:var(--muted);font-size:16px}
+.facts span{display:inline-flex;align-items:center;gap:10px}
+.facts svg{width:18px;height:18px;stroke:var(--mint);flex:none}
+
+.faq{padding:24px 0 40px;display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:40px 64px;scroll-margin-top:16px}
+.faq h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.04em;line-height:1.05;margin:0}
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq details{background:var(--surface);border-radius:var(--r-md);box-shadow:0 1px 2px rgba(18,20,31,.04)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 26px;font-size:19px;font-weight:600;letter-spacing:-.01em;border-radius:var(--r-md)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' fill='none' stroke='%233B3BF5' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M14 8v12M8 14h12'/%3E%3C/svg%3E") center/28px no-repeat;transition:transform .2s,background-color .2s}
+.faq details[open] summary::after{transform:rotate(45deg);background-color:var(--blue-soft)}
+.faq summary:hover{color:var(--blue)}
+.faq details p{margin:0;padding:0 26px 24px;color:var(--muted);font-size:17px;line-height:1.6;max-width:62ch}
+.site-foot{padding:8px 0 40px;color:var(--muted);font-size:15px}
+.foot{position:relative;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:24px}
+.foot::before{content:"";position:absolute;top:0;left:28px;right:28px;height:1px;background:var(--line)}
+@media(max-width:900px){.foot::before{left:16px;right:16px}}
+@media(max-width:480px){.actions .btn{flex-basis:100%}}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.foot a{color:var(--muted);text-decoration:none;font-weight:500}
+.foot a:hover{color:var(--blue)}
+@media(max-width:900px){
+  .faq{grid-template-columns:1fr;gap:20px}
+  .faq summary{padding:18px 18px;font-size:17px}
+  .faq details p{padding:0 18px 20px;font-size:16px}
+}
+@media(max-width:900px){
+  .wrap{padding:0 16px}
+  header{height:72px}
+  .hero{padding:20px 0 28px}
+  .tool{grid-template-columns:1fr;padding:8px}
+  .left{padding:20px 14px 24px}
+  .right{order:-1;padding:28px 20px 24px}
+  .tab{font-size:14px;padding:11px 6px;gap:6px}
+  .tab svg{width:16px;height:16px}
+}
+@media(max-width:420px){.tab svg{display:none}}
+.hdr-right{display:flex;align-items:center;gap:12px}
+.main-nav{display:flex;gap:4px}
+.main-nav a{padding:10px 18px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:16px;font-weight:500;transition:color .15s,background .15s}
+.main-nav a:hover{color:var(--ink)}
+.main-nav a[aria-current=page]{background:var(--surface);color:var(--blue);box-shadow:0 1px 2px rgba(18,20,31,.1)}
+@media(max-width:600px){header{height:auto;min-height:72px;padding:8px 0}.bar{flex-wrap:wrap;row-gap:8px}.main-nav a{padding:9px 14px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="./" aria-label="qrcodesoft home">
+      <i><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="2" width="6" height="6" rx="1.2"/><rect x="12" y="2" width="6" height="6" rx="1.2"/><rect x="2" y="12" width="6" height="6" rx="1.2"/><path d="M12 12h2v2h-2zM17 12v0M14 17h4"/></svg></i>
+      qrcodesoft
+    </a>
+    <div class="hdr-right">
+      <nav class="main-nav" aria-label="Main">
+        <a href="./" aria-current="page">QR codes</a>
+        <a href="barcode.html">Barcodes</a>
+      </nav>
+      <button class="btn-outline" id="install">Install app</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Generate QR codes online</h1>
+    <p class="sub">Create a QR code for a website, a phone number, a Wi-Fi network or a crypto wallet. Free, private, and it works offline.</p>
+  </section>
+
+  <section class="tool">
+    <div class="left">
+      <div class="tabs" role="tablist" aria-label="QR code type">
+        <button class="tab" role="tab" data-tab="url" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg>
+          Website
+        </button>
+        <button class="tab" role="tab" data-tab="tel" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          Phone
+        </button>
+        <button class="tab" role="tab" data-tab="wifi" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></svg>
+          Wi-Fi
+        </button>
+        <button class="tab" role="tab" data-tab="crypto" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M10 8v8M10 8h3a2 2 0 0 1 0 4h-3h3.5a2 2 0 0 1 0 4H10M12 6v2M12 16v2"/></svg>
+          Crypto
+        </button>
+      </div>
+
+      <form id="form" autocomplete="off" novalidate>
+        <div class="panel on" data-panel="url">
+          <label>Website address
+            <input type="url" id="url" placeholder="example.com" inputmode="url">
+            <span class="hint">https:// is added automatically if you leave it out.</span>
+          </label>
+        </div>
+
+        <div class="panel" data-panel="tel">
+          <label>Phone number
+            <input type="tel" id="tel" placeholder="+1 555 123 4567" inputmode="tel">
+            <span class="hint">Include the country code so it works from anywhere.</span>
+          </label>
+        </div>
+
+        <div class="panel" data-panel="wifi">
+          <label>Network name (SSID)
+            <input type="text" id="ssid" placeholder="My Home Wi-Fi">
+          </label>
+          <label>Security
+            <select id="sec">
+              <option value="WPA">WPA / WPA2 / WPA3</option>
+              <option value="WEP">WEP</option>
+              <option value="nopass">No password</option>
+            </select>
+          </label>
+          <label id="pwLabel">Password
+            <input type="password" id="pw" placeholder="Network password">
+          </label>
+          <label class="check"><input type="checkbox" id="showpw"> Show password</label>
+          <label class="check"><input type="checkbox" id="hidden"> Hidden network</label>
+        </div>
+
+        <div class="panel" data-panel="crypto">
+          <label>Coin
+            <select id="coin">
+              <option value="BTC">Bitcoin (BTC)</option>
+              <option value="ETH">Ethereum (ETH)</option>
+              <option value="SOL">Solana (SOL)</option>
+            </select>
+          </label>
+          <label>Wallet address
+            <input type="text" id="addr" placeholder="bc1q..." spellcheck="false" autocapitalize="off" autocorrect="off">
+            <span class="hint" id="coinHint"></span>
+          </label>
+          <label>Amount (optional)
+            <input type="text" id="amt" inputmode="decimal" placeholder="0.001">
+            <span class="hint" id="amtHint"></span>
+          </label>
+          <p class="note">Check the address carefully before you share the code. Crypto transfers cannot be reversed.</p>
+        </div>
+
+        <div class="colors">
+          <label class="swatch">Code color <input type="color" id="fg" value="#000000"></label>
+          <label class="swatch">Background <input type="color" id="bg" value="#ffffff"></label>
+        </div>
+
+        <div class="err" id="err" role="alert"></div>
+        <button type="submit" class="btn">Generate QR code</button>
+      </form>
+    </div>
+
+    <div class="right">
+      <i></i>
+      <div class="qrbox ghost" id="qrbox"><div class="empty" id="empty">Your QR code will appear here</div></div>
+      <div class="caption" id="caption"></div>
+      <div class="actions">
+        <button class="btn" id="dlPng" disabled>Download PNG</button>
+        <button class="btn sec" id="dlSvg" disabled>Download SVG</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="facts">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Made on your device, nothing is uploaded</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>No sign-up</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Works offline once installed</span>
+  </div>
+
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Frequently asked questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Is QRcodesoft free?</summary>
+        <p>Yes. You can create and download as many QR codes as you like, with no account and no watermark.</p>
+      </details>
+      <details>
+        <summary>Do you see or store what I enter?</summary>
+        <p>No. Your web address, phone number or Wi-Fi details are turned into a QR code in your browser and are never uploaded. Read the <a href="privacy.html">Privacy Policy</a> for details.</p>
+      </details>
+      <details>
+        <summary>Will my QR code expire?</summary>
+        <p>No. The code holds your information directly, so it keeps working as long as the website, phone number or Wi-Fi network does. The flip side is that it cannot be edited later: if something changes, make a new code.</p>
+      </details>
+      <details>
+        <summary>How do I scan a Wi-Fi QR code?</summary>
+        <p>Open the camera app on a recent iPhone or Android phone and point it at the code. A prompt to join the network appears. No extra app is needed on most phones.</p>
+      </details>
+      <details>
+        <summary>Should I download PNG or SVG?</summary>
+        <p>Use PNG for screens, documents and messages. Use SVG for print, such as posters, packaging or signs, because it stays sharp at any size.</p>
+      </details>
+      <details>
+        <summary>Can I change the colors?</summary>
+        <p>Yes, with the code color and background pickers. For reliable scanning, keep the code much darker than the background, and test it before you print.</p>
+      </details>
+      <details>
+        <summary>What phone number format should I use?</summary>
+        <p>Start with a + and the country code, for example +1 555 123 4567. Spaces, dashes and brackets are removed for you.</p>
+      </details>
+      <details>
+        <summary>Can I make a QR code to receive crypto?</summary>
+        <p>Yes. Choose Crypto, pick Bitcoin, Ethereum or Solana, paste your wallet address and, if you like, an amount. Wallet apps that support payment links open with the address filled in. We only check that the address is in the right format, not that it exists or belongs to you, so send a small test amount first. Tokens such as USDT and USDC are not supported yet.</p>
+      </details>
+      <details>
+        <summary>Can I use QRcodesoft without internet?</summary>
+        <p>Yes, after your first visit. Install QRcodesoft from your browser (look for the Install app button) and it opens and works offline.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot">
+    <span>© 2026 QRcodesoft</span>
+    <nav aria-label="Footer">
+      <a href="#faq">FAQ</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="qrcode.js"></script>
+<script src="register-sw.js" defer></script>
+<script>
+(function(){
+  if (qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']) {
+    qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+  }
+  var $ = function(id){return document.getElementById(id)};
+  var tab = 'url', qr = null;
+  var err = $('err'), box = $('qrbox'), dlPng = $('dlPng'), dlSvg = $('dlSvg'), caption = $('caption');
+  var captionText = '';
+
+  function setTab(t){
+    tab = t; err.textContent = '';
+    document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected', b.dataset.tab===t)});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on', p.dataset.panel===t)});
+  }
+  document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){setTab(b.dataset.tab)}});
+
+  function updateWifi(){
+    var none = $('sec').value==='nopass';
+    $('pwLabel').style.display = none ? 'none' : 'flex';
+    $('showpw').parentNode.style.display = none ? 'none' : 'flex';
+  }
+  $('sec').onchange = updateWifi; updateWifi();
+  $('showpw').onchange = function(){ $('pw').type = this.checked ? 'text' : 'password' };
+
+  var COINS = {
+    BTC: { name: 'Bitcoin', scheme: 'bitcoin', dec: 8, ph: 'bc1q...', amt: '0.001',
+           hint: 'Starts with bc1, 1 or 3. Bitcoin only.',
+           re: /^(bc1[ac-hj-np-z02-9]{11,87}|BC1[AC-HJ-NP-Z02-9]{11,87}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})$/ },
+    ETH: { name: 'Ethereum', scheme: 'ethereum', dec: 18, ph: '0x...', amt: '0.05',
+           hint: 'Starts with 0x. ETH only, not tokens such as USDT or USDC.',
+           re: /^0x[a-fA-F0-9]{40}$/ },
+    SOL: { name: 'Solana', scheme: 'solana', dec: 9, ph: 'Paste your Solana address', amt: '1.5',
+           hint: 'A 32 to 44 character address. SOL only, not tokens.',
+           re: /^[1-9A-HJ-NP-Za-km-z]{32,44}$/ }
+  };
+  function updateCoin(){
+    var k = $('coin').value, c = COINS[k];
+    $('addr').placeholder = c.ph; $('amt').placeholder = c.amt;
+    $('coinHint').textContent = c.hint;
+    $('amtHint').textContent = 'In ' + k + '. Leave empty to let the sender choose.';
+  }
+  $('coin').onchange = function(){ err.textContent = ''; updateCoin(); }; updateCoin();
+
+  // Decimal string -> whole units (satoshi, wei, lamports) as a string, with validation.
+  function toUnits(str, dec){
+    str = str.trim().replace(',', '.');
+    if (!/^\d+(\.\d+)?$/.test(str)) throw new Error('Enter the amount as a number, for example 0.05.');
+    var parts = str.split('.'), frac = parts[1] || '';
+    if (frac.length > dec) throw new Error('Too many decimal places. The maximum is ' + dec + '.');
+    var n = (parts[0] + frac + new Array(dec - frac.length + 1).join('0')).replace(/^0+(?=\d)/, '');
+    if (/^0+$/.test(n)) throw new Error('The amount must be greater than zero.');
+    return n;
+  }
+
+  function esc(s){ return s.replace(/([\\;,:"])/g, '\\$1'); }
+
+  function build(){
+    if (tab==='url'){
+      var u = $('url').value.trim();
+      if (!u) throw new Error('Please enter a website address.');
+      if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(u)) u = 'https://' + u;
+      try { new URL(u); } catch(e){ throw new Error('That does not look like a valid web address.'); }
+      if (!/^https?:\/\//i.test(u)) throw new Error('Only http:// and https:// addresses are supported.');
+      captionText = u;
+      return u;
+    }
+    if (tab==='tel'){
+      var p = $('tel').value.trim().replace(/[\s().-]/g,'');
+      if (!/^\+?\d{5,15}$/.test(p)) throw new Error('Enter a valid phone number (5–15 digits, optionally starting with +).');
+      captionText = p;
+      return 'tel:' + p;
+    }
+    if (tab==='crypto'){
+      var c = COINS[$('coin').value], a = $('addr').value.trim(), amt = $('amt').value.trim();
+      if (!a) throw new Error('Please enter your ' + c.name + ' wallet address.');
+      if (!c.re.test(a)) throw new Error('That does not look like a valid ' + c.name + ' address.');
+      var uri = c.scheme + ':' + a;
+      if (amt) {
+        var units = toUnits(amt, c.dec);
+        uri += '?' + (c.scheme === 'ethereum' ? 'value=' + units : 'amount=' + amt.replace(',', '.'));
+      }
+      captionText = c.name + ': ' + a;
+      return uri;
+    }
+    var ssid = $('ssid').value;
+    if (!ssid) throw new Error('Please enter the network name.');
+    var sec = $('sec').value, pw = $('pw').value;
+    if (sec!=='nopass' && !pw) throw new Error('Please enter the network password.');
+    var s = 'WIFI:T:' + sec + ';S:' + esc(ssid) + ';';
+    if (sec!=='nopass') s += 'P:' + esc(pw) + ';';
+    if ($('hidden').checked) s += 'H:true;';
+    captionText = 'Wi-Fi: ' + ssid;
+    return s + ';';
+  }
+
+  function makeQr(text){
+    var q = qrcode(0, 'M'); q.addData(text); q.make(); return q;
+  }
+
+  function draw(q, fg, bg){
+    var n = q.getModuleCount(), quiet = 4, scale = Math.max(4, Math.floor(1024/(n+quiet*2)));
+    var size = (n+quiet*2)*scale;
+    var c = document.createElement('canvas'); c.width = c.height = size;
+    var x = c.getContext('2d');
+    x.fillStyle = bg || $('bg').value; x.fillRect(0,0,size,size);
+    x.fillStyle = fg || $('fg').value;
+    for (var r=0;r<n;r++) for (var k=0;k<n;k++) if (q.isDark(r,k)) x.fillRect((k+quiet)*scale,(r+quiet)*scale,scale,scale);
+    return c;
+  }
+
+  function svg(q){
+    var n = q.getModuleCount(), quiet = 4, t = n+quiet*2, d = '';
+    for (var r=0;r<n;r++) for (var k=0;k<n;k++) if (q.isDark(r,k)) d += 'M'+(k+quiet)+' '+(r+quiet)+'h1v1h-1z';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+t+' '+t+'" width="1024" height="1024" shape-rendering="crispEdges">' +
+      '<rect width="'+t+'" height="'+t+'" fill="'+$('bg').value+'"/><path d="'+d+'" fill="'+$('fg').value+'"/></svg>';
+  }
+
+  function show(c, animate){
+    var old = box.querySelector('canvas'); if (old) old.remove();
+    if (animate) c.className = 'pop';
+    box.insertBefore(c, box.firstChild);
+  }
+
+  // Placeholder shown before the first code is generated
+  show(draw(makeQr('https://example.com'), '#000', '#fff'), false);
+
+  function render(){
+    err.textContent = '';
+    try {
+      qr = makeQr(build());
+    } catch(e){
+      err.textContent = e.message.indexOf('code length overflow')>-1 ? 'That is too long for a QR code.' : e.message;
+      return;
+    }
+    box.classList.remove('ghost');
+    show(draw(qr), true);
+    caption.textContent = captionText;
+    dlPng.disabled = dlSvg.disabled = false;
+  }
+
+  $('form').addEventListener('submit', function(e){ e.preventDefault(); render(); });
+  ['fg','bg'].forEach(function(id){ $(id).oninput = function(){ if (qr) show(draw(qr), false); }; });
+
+  function save(blob, name){
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href) }, 1000);
+  }
+  dlPng.onclick = function(){ if (!qr) return; draw(qr).toBlob(function(b){ save(b, 'qr-code-'+tab+'.png') }, 'image/png'); };
+  dlSvg.onclick = function(){ if (!qr) return; save(new Blob([svg(qr)], {type:'image/svg+xml'}), 'qr-code-'+tab+'.svg'); };
+
+  // PWA install
+  var deferred, btn = $('install');
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; btn.style.display = 'inline-block'; });
+  btn.onclick = function(){ if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function(){ deferred = null; btn.style.display = 'none'; }); };
+  window.addEventListener('appinstalled', function(){ btn.style.display = 'none'; });
+})();
+</script>
+</body>
+</html>

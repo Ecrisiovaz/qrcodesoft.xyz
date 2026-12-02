@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barcode Generator – Code 128, EAN-13, UPC-A and more | QRcodesoft</title>
+<meta name="description" content="Generate barcodes online in Code 128, EAN-13, EAN-8, UPC-A, Code 39 and ITF-14. Free, private and works offline. Download as PNG or SVG.">
+<meta name="theme-color" content="#3B3BF5">
+<link rel="canonical" href="https://qrcodesoft.xyz/barcode.html">
+<link rel="manifest" href="manifest.webmanifest">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4241443076046480"
+     crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C18NWYGL4F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-C18NWYGL4F');
+</script>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  --ink:#12141F;--muted:#5B6075;--paper:#F5F6FA;--surface:#fff;--field:#F1F2F8;--line:#E1E4EE;
+  --blue:#3B3BF5;--blue-d:#2B2BD6;--blue-soft:#E9E9FF;--mint:#17B26A;--danger:#C2261B;
+  --r-lg:32px;--r-md:22px;--r-sm:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.45}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 28px}
+
+header{height:88px;display:flex;align-items:center}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:24px;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.logo i{width:34px;height:34px;border-radius:11px;background:var(--blue);display:grid;place-items:center}
+.logo svg{width:20px;height:20px}
+.btn-outline{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 20px;font:inherit;font-size:15px;font-weight:500;color:var(--ink);cursor:pointer;transition:border-color .15s}
+.btn-outline:hover{border-color:var(--ink)}
+#install{display:none}
+
+.hero{padding:40px 0 36px}
+h1{font-size:clamp(38px,6.2vw,76px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:0 0 20px;max-width:14ch}
+.sub{color:var(--muted);font-size:clamp(17px,2vw,20px);margin:0;max-width:44ch}
+
+.tool{background:var(--surface);border-radius:var(--r-lg);padding:12px;display:grid;grid-template-columns:1fr minmax(340px,430px);gap:12px;box-shadow:0 1px 2px rgba(18,20,31,.04),0 24px 60px -28px rgba(43,43,214,.25)}
+.left{padding:28px 28px 32px}
+
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--field);border-radius:999px;padding:5px;margin-bottom:32px}
+.tab{display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;border-radius:999px;padding:12px 10px;font:inherit;font-size:16px;font-weight:500;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+.tab svg{width:18px;height:18px;flex:none}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{background:var(--surface);color:var(--blue);font-weight:600;box-shadow:0 1px 2px rgba(18,20,31,.12)}
+
+form{display:flex;flex-direction:column;gap:22px;max-width:520px}
+.panel{display:none}
+.panel.on{display:flex;flex-direction:column;gap:20px}
+label{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600}
+input[type=text],input[type=url],input[type=tel],input[type=password],select{font:inherit;font-weight:400;font-size:18px;padding:16px 18px;border:2px solid transparent;border-radius:var(--r-sm);background:var(--field);color:var(--ink);width:100%;transition:border-color .15s,background .15s}
+input::placeholder{color:#9A9FB4}
+input:hover,select:hover{background:#ECEEF6}
+input:focus,select:focus{outline:none;border-color:var(--blue);background:var(--surface)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%235B6075' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:44px}
+.hint{color:var(--muted);font-size:14px;font-weight:400}
+.check{flex-direction:row;align-items:center;gap:12px;font-weight:400;font-size:16px;cursor:pointer}
+.check input{appearance:none;width:22px;height:22px;border-radius:7px;background:var(--field);border:2px solid var(--line);display:grid;place-items:center;margin:0;cursor:pointer;transition:.15s}
+.check input:checked{background:var(--blue);border-color:var(--blue)}
+.check input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.err{color:var(--danger);font-size:15px;font-weight:500;min-height:22px}
+
+.note{margin:0;padding:14px 16px;background:#FFF6DC;border-radius:var(--r-sm);color:#6B4E00;font-size:15px;line-height:1.4}
+.colors{display:flex;gap:28px;flex-wrap:wrap}
+.swatch{flex-direction:row;align-items:center;gap:12px;font-weight:500;font-size:15px;color:var(--muted)}
+.swatch input{appearance:none;-webkit-appearance:none;width:40px;height:40px;border:2px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}
+.swatch input::-webkit-color-swatch-wrapper{padding:0}
+.swatch input::-webkit-color-swatch{border:0;border-radius:50%}
+.swatch input::-moz-color-swatch{border:0;border-radius:50%}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:17px 34px;font:inherit;font-size:18px;font-weight:600;cursor:pointer;transition:background .15s,transform .1s}
+.btn:hover{background:var(--blue-d)}
+.btn:active{transform:scale(.98)}
+.btn[type=submit]{width:100%}
+
+.right{position:relative;border-radius:var(--r-md);background:var(--blue);color:#fff;padding:36px 32px 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;overflow:hidden;isolation:isolate}
+.right::before,.right::after,.right i{content:"";position:absolute;width:92px;height:92px;border:12px solid rgba(255,255,255,.1);border-radius:22px;z-index:-1}
+.right::before{top:-34px;left:-34px}
+.right::after{top:-34px;right:-34px}
+.right i{bottom:-34px;left:-34px}
+.qrbox{position:relative;width:100%;max-width:330px;aspect-ratio:1;background:#fff;border-radius:22px;padding:18px;box-shadow:0 18px 40px -16px rgba(10,10,90,.6)}
+.qrbox canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.qrbox canvas.pop{animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+.qrbox.ghost canvas{opacity:.1;filter:grayscale(1)}
+.empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:32px;color:var(--ink);font-weight:600;font-size:18px;line-height:1.3}
+.qrbox.ghost .empty{display:flex}
+@keyframes pop{from{transform:scale(.92);opacity:.4}to{transform:none;opacity:1}}
+.caption{font-size:15px;color:rgba(255,255,255,.85);text-align:center;max-width:330px;overflow-wrap:anywhere;min-height:22px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+.actions .btn{flex:1 1 140px;padding:15px 20px;font-size:16px;background:#fff;color:var(--blue)}
+.actions .btn:hover{background:var(--blue-soft)}
+.actions .btn.sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.actions .btn.sec:hover{background:rgba(255,255,255,.12)}
+.actions .btn:disabled{opacity:.45;cursor:not-allowed;background:#fff;color:var(--blue)}
+.actions .btn.sec:disabled{background:transparent;color:#fff}
+
+.facts{display:flex;gap:12px 36px;flex-wrap:wrap;padding:32px 6px 48px;color:var(--muted);font-size:16px}
+.facts span{display:inline-flex;align-items:center;gap:10px}
+.facts svg{width:18px;height:18px;stroke:var(--mint);flex:none}
+
+.faq{padding:24px 0 40px;display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:40px 64px;scroll-margin-top:16px}
+.faq h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.04em;line-height:1.05;margin:0}
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq details{background:var(--surface);border-radius:var(--r-md);box-shadow:0 1px 2px rgba(18,20,31,.04)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 26px;font-size:19px;font-weight:600;letter-spacing:-.01em;border-radius:var(--r-md)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' fill='none' stroke='%233B3BF5' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M14 8v12M8 14h12'/%3E%3C/svg%3E") center/28px no-repeat;transition:transform .2s,background-color .2s}
+.faq details[open] summary::after{transform:rotate(45deg);background-color:var(--blue-soft)}
+.faq summary:hover{color:var(--blue)}
+.faq details p{margin:0;padding:0 26px 24px;color:var(--muted);font-size:17px;line-height:1.6;max-width:62ch}
+.site-foot{padding:8px 0 40px;color:var(--muted);font-size:15px}
+.foot{position:relative;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:24px}
+.foot::before{content:"";position:absolute;top:0;left:28px;right:28px;height:1px;background:var(--line)}
+@media(max-width:900px){.foot::before{left:16px;right:16px}}
+@media(max-width:480px){.actions .btn{flex-basis:100%}}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.foot a{color:var(--muted);text-decoration:none;font-weight:500}
+.foot a:hover{color:var(--blue)}
+@media(max-width:900px){
+  .faq{grid-template-columns:1fr;gap:20px}
+  .faq summary{padding:18px 18px;font-size:17px}
+  .faq details p{padding:0 18px 20px;font-size:16px}
+}
+@media(max-width:900px){
+  .wrap{padding:0 16px}
+  header{height:72px}
+  .hero{padding:20px 0 28px}
+  .tool{grid-template-columns:1fr;padding:8px}
+  .left{padding:20px 14px 24px}
+  .right{order:-1;padding:28px 20px 24px}
+  .tab{font-size:14px;padding:11px 6px;gap:6px}
+  .tab svg{width:16px;height:16px}
+}
+@media(max-width:420px){.tab svg{display:none}}
+.hdr-right{display:flex;align-items:center;gap:12px}
+.main-nav{display:flex;gap:4px}
+.main-nav a{padding:10px 18px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:16px;font-weight:500;transition:color .15s,background .15s}
+.main-nav a:hover{color:var(--ink)}
+.main-nav a[aria-current=page]{background:var(--surface);color:var(--blue);box-shadow:0 1px 2px rgba(18,20,31,.1)}
+@media(max-width:600px){header{height:auto;min-height:72px;padding:8px 0}.bar{flex-wrap:wrap;row-gap:8px}.main-nav a{padding:9px 14px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.bcbox{aspect-ratio:auto;min-height:200px;display:flex;align-items:center;justify-content:center;padding:26px 20px}
+.bcbox svg{display:block;width:100%;height:auto;transition:opacity .2s}
+.bcbox.ghost svg{opacity:.12;filter:grayscale(1)}
+.bcbox.pop svg{animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="./" aria-label="qrcodesoft home">
+      <i><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="2" width="6" height="6" rx="1.2"/><rect x="12" y="2" width="6" height="6" rx="1.2"/><rect x="2" y="12" width="6" height="6" rx="1.2"/><path d="M12 12h2v2h-2zM17 12v0M14 17h4"/></svg></i>
+      qrcodesoft
+    </a>
+    <div class="hdr-right">
+      <nav class="main-nav" aria-label="Main">
+        <a href="./">QR codes</a>
+        <a href="barcode.html" aria-current="page">Barcodes</a>
+      </nav>
+      <button class="btn-outline" id="install">Install app</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Generate barcodes online</h1>
+    <p class="sub">Create a barcode in Code 128, EAN, UPC, Code 39 or ITF-14. Free, private, and it works offline.</p>
+  </section>
+
+  <section class="tool">
+    <div class="left">
+      <form id="form" autocomplete="off" novalidate>
+        <label>Barcode type
+          <select id="fmt">
+            <option value="CODE128">Code 128 (text and numbers)</option>
+            <option value="EAN13">EAN-13 (products, worldwide)</option>
+            <option value="EAN8">EAN-8 (small products)</option>
+            <option value="UPC">UPC-A (products, US and Canada)</option>
+            <option value="CODE39">Code 39 (letters and numbers)</option>
+            <option value="ITF14">ITF-14 (boxes and cartons)</option>
+          </select>
+        </label>
+
+        <label>Value
+          <input type="text" id="val" spellcheck="false" autocapitalize="off" autocorrect="off">
+          <span class="hint" id="valHint"></span>
+        </label>
+
+        <label class="check"><input type="checkbox" id="showtext" checked> Show the value under the bars</label>
+
+        <div class="colors">
+          <label class="swatch">Bar color <input type="color" id="fg" value="#000000"></label>
+          <label class="swatch">Background <input type="color" id="bg" value="#ffffff"></label>
+        </div>
+
+        <div class="err" id="err" role="alert"></div>
+        <button type="submit" class="btn">Generate barcode</button>
+      </form>
+    </div>
+
+    <div class="right">
+      <i></i>
+      <div class="qrbox bcbox ghost" id="bcbox">
+        <svg id="bc" role="img" aria-label="Barcode preview"></svg>
+        <div class="empty">Your barcode will appear here</div>
+      </div>
+      <div class="caption" id="caption"></div>
+      <div class="actions">
+        <button class="btn" id="dlPng" disabled>Download PNG</button>
+        <button class="btn sec" id="dlSvg" disabled>Download SVG</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="facts">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Made on your device, nothing is uploaded</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>No sign-up</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Works offline once installed</span>
+  </div>
+
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Barcode questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Which barcode type should I choose?</summary>
+        <p>Use Code 128 for inventory, shipping labels and anything with letters. Use EAN-13 or UPC-A for retail products, EAN-8 for very small packages, Code 39 for simple internal labels, and ITF-14 for cartons and boxes of products.</p>
+      </details>
+      <details>
+        <summary>Do I need to type the check digit?</summary>
+        <p>No. For EAN-13, EAN-8, UPC-A and ITF-14 you can leave out the last digit and it is calculated for you. If you type it yourself, it is checked, and you are told if it does not match.</p>
+      </details>
+      <details>
+        <summary>Can I sell products in shops with these barcodes?</summary>
+        <p>The barcode itself will scan, but shops and marketplaces expect your product numbers to be issued by GS1, the organization that assigns EAN and UPC numbers to companies. Numbers you make up can clash with another company's product.</p>
+      </details>
+      <details>
+        <summary>Should I download PNG or SVG?</summary>
+        <p>Use PNG for screens and documents. Use SVG for print, because it stays sharp at any size. Keep a dark barcode on a light background and leave a blank margin around it so scanners can read it.</p>
+      </details>
+      <details>
+        <summary>Do you store the numbers I enter?</summary>
+        <p>No. The barcode is drawn in your browser and nothing is uploaded. Read the <a href="privacy.html">Privacy Policy</a> for details.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot">
+    <span>© 2026 QRcodesoft</span>
+    <nav aria-label="Footer">
+      <a href="./">QR codes</a>
+      <a href="#faq">FAQ</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="jsbarcode.min.js"></script>
+<script src="register-sw.js" defer></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var NUM_BAD = 'The check digit does not match. Remove the last digit and it is added for you.';
+  var FORMATS = {
+    CODE128: { name: 'Code 128', ph: 'ABC-12345', hint: 'Letters, numbers and symbols from a standard keyboard.',
+               re: /^[\x20-\x7E]+$/, msg: 'Use standard keyboard characters only (no accents or emoji).' },
+    EAN13:   { name: 'EAN-13', ph: '5901234123457', hint: '12 digits (the check digit is added) or 13 digits.',
+               re: /^\d{12,13}$/, msg: 'EAN-13 needs 12 or 13 digits.', bad: NUM_BAD },
+    EAN8:    { name: 'EAN-8', ph: '96385074', hint: '7 digits (the check digit is added) or 8 digits.',
+               re: /^\d{7,8}$/, msg: 'EAN-8 needs 7 or 8 digits.', bad: NUM_BAD },
+    UPC:     { name: 'UPC-A', ph: '012345678905', hint: '11 digits (the check digit is added) or 12 digits.',
+               re: /^\d{11,12}$/, msg: 'UPC-A needs 11 or 12 digits.', bad: NUM_BAD },
+    CODE39:  { name: 'Code 39', ph: 'HELLO-123', hint: 'Capital letters, numbers, space and - . $ / + % only. Lowercase is capitalized for you.',
+               upper: true, re: /^[A-Z0-9 .$\/+%-]+$/, msg: 'Code 39 allows letters, numbers, space and - . $ / + % only.' },
+    ITF14:   { name: 'ITF-14', ph: '1234567890123', hint: '13 digits (the check digit is added) or 14 digits.',
+               re: /^\d{13,14}$/, msg: 'ITF-14 needs 13 or 14 digits.', bad: NUM_BAD }
+  };
+
+  var err = $('err'), box = $('bcbox'), svg = $('bc'), caption = $('caption');
+  var dlPng = $('dlPng'), dlSvg = $('dlSvg');
+  var current = null;
+
+  function updateFormat(){
+    var f = FORMATS[$('fmt').value];
+    $('val').placeholder = f.ph; $('valHint').textContent = f.hint;
+  }
+  $('fmt').onchange = function(){ err.textContent = ''; updateFormat(); };
+  updateFormat();
+
+  // Draws a barcode into a canvas or svg element. Returns true if the value is valid for the type.
+  function draw(target, key, value, o){
+    var ok = true;
+    var opts = {
+      format: key, lineColor: $('fg').value, background: $('bg').value,
+      displayValue: $('showtext').checked, font: 'Bricolage Grotesque, sans-serif',
+      width: o.width, height: o.height, margin: o.margin, fontSize: o.fontSize, textMargin: o.textMargin,
+      valid: function(v){ ok = ok && v; }
+    };
+    try { JsBarcode(target, value, opts); } catch (e) { return false; }
+    return ok;
+  }
+
+  function show(key, value, animate){
+    var ok = draw(svg, key, value, { width: 2, height: 100, margin: 10, fontSize: 18, textMargin: 6 });
+    if (!ok) return false;
+    var w = parseFloat(svg.getAttribute('width')), h = parseFloat(svg.getAttribute('height'));
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    svg.removeAttribute('width'); svg.removeAttribute('height');
+    svg.style.background = '';
+    if (animate) { box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop'); }
+    return true;
+  }
+
+  // Placeholder before the first barcode is generated
+  JsBarcode(svg, 'EXAMPLE', { format: 'CODE128', width: 2, height: 100, margin: 10, displayValue: false });
+  svg.setAttribute('viewBox', '0 0 ' + parseFloat(svg.getAttribute('width')) + ' ' + parseFloat(svg.getAttribute('height')));
+  svg.removeAttribute('width'); svg.removeAttribute('height');
+
+  function render(){
+    err.textContent = '';
+    var key = $('fmt').value, f = FORMATS[key], v = $('val').value.trim();
+    if (f.upper) v = v.toUpperCase();
+    if (!v) { err.textContent = 'Please enter a value.'; return; }
+    if (!f.re.test(v)) { err.textContent = f.msg; return; }
+    if (!show(key, v, true)) { err.textContent = f.bad || f.msg; return; }
+    current = { key: key, value: v };
+    box.classList.remove('ghost');
+    caption.textContent = f.name + ': ' + v;
+    dlPng.disabled = dlSvg.disabled = false;
+  }
+  $('form').addEventListener('submit', function(e){ e.preventDefault(); render(); });
+  ['fg', 'bg', 'showtext'].forEach(function(id){
+    $(id).addEventListener('input', function(){ if (current) show(current.key, current.value, false); });
+  });
+
+  function save(blob, name){
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  }
+  dlPng.onclick = function(){
+    if (!current) return;
+    var c = document.createElement('canvas');
+    if (!draw(c, current.key, current.value, { width: 4, height: 200, margin: 40, fontSize: 36, textMargin: 10 })) return;
+    c.toBlob(function(b){ save(b, 'barcode-' + current.key.toLowerCase() + '.png'); }, 'image/png');
+  };
+  dlSvg.onclick = function(){
+    if (!current) return;
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    if (!draw(s, current.key, current.value, { width: 4, height: 200, margin: 40, fontSize: 36, textMargin: 10 })) return;
+    var xml = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(s);
+    save(new Blob([xml], { type: 'image/svg+xml' }), 'barcode-' + current.key.toLowerCase() + '.svg');
+  };
+
+  // PWA install
+  var deferred, btn = $('install');
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; btn.style.display = 'inline-block'; });
+  btn.onclick = function(){ if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function(){ deferred = null; btn.style.display = 'none'; }); };
+  window.addEventListener('appinstalled', function(){ btn.style.display = 'none'; });
+})();
+</script>
+</body>
+</html>
